@@ -31,11 +31,20 @@ class ArticleController
             throw new Exception("L'article demandé n'existe pas.");
         }
 
+        // Incrémenter le compteur de vues
+        $articleManager->incrementViews($id);
+
+        // Recharger l'article pour avoir la valeur mise à jour des vues
+        $article = $articleManager->getArticleById($id);
+
         $commentManager = new CommentManager();
         $comments = $commentManager->getAllCommentsByArticleId($id);
 
         $view = new View($article->getTitle());
-        $view->render("detailArticle", ['article' => $article, 'comments' => $comments]);
+        $view->render("detailArticle", [
+            'article' => $article,
+            'comments' => $comments
+        ]);
     }
 
     /**

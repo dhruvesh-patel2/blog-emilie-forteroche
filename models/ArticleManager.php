@@ -15,8 +15,10 @@ class ArticleManager extends AbstractEntityManager
         $result = $this->db->query($sql);
         $articles = [];
 
-        while ($article = $result->fetch()) {
-            $articles[] = new Article($article);
+        while ($articleData = $result->fetch()) {
+            $article = new Article($articleData);
+            $article->setViews($articleData['views']); // Remplir la propriété views
+            $articles[] = $article;
         }
         return $articles;
     }
@@ -30,11 +32,24 @@ class ArticleManager extends AbstractEntityManager
     {
         $sql = "SELECT * FROM article WHERE id = :id";
         $result = $this->db->query($sql, ['id' => $id]);
-        $article = $result->fetch();
-        if ($article) {
-            return new Article($article);
+        $articleData = $result->fetch();
+        if ($articleData) {
+            $article = new Article($articleData);
+            $article->setViews($articleData['views']); // Remplir la propriété views
+            return $article;
         }
         return null;
+    }
+
+    /**
+     * Incrémente le compteur de vues d'un article.
+     * @param int $id : l'id de l'article.
+     * @return void
+     */
+    public function incrementViews(int $id): void
+    {
+        $sql = "UPDATE article SET views = views + 1 WHERE id = :id";
+        $this->db->query($sql, ['id' => $id]);
     }
 
     /**

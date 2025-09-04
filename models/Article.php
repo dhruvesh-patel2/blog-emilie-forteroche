@@ -12,6 +12,17 @@
     private ?DateTime $dateCreation = null;
     private ?DateTime $dateUpdate = null;  
 
+
+    private int $views = 0; // nouvelle propriété vue
+
+public function getViews(): int {
+    return $this->views;
+}
+
+public function setViews(int $views): void {
+    $this->views = $views;
+}
+
     /**
      * Setter pour l'id de l'utilisateur. 
      * @param int $idUser
