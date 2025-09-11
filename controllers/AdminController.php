@@ -160,7 +160,6 @@ class AdminController
         Utils::redirect("admin");
     }
 
-
     /**
      * Suppression d'un article.
      * @return void
@@ -180,39 +179,89 @@ class AdminController
     }
 
     /**
-     * Affiche la page de monitoring.
+     * Affiche la page de monitoring avec tri.
+     * CORRECTION: Ajout du tri et du calcul du nombre de commentaires
      * @return void
      */
     public function showMonitoring(): void
     {
         $this->checkIfUserIsConnected();
 
-        // Récupération des données pour le monitoring
+        // Récupération des paramètres de tri
+        $sortBy = Utils::request('sort', 'id');
+        $sortOrder = Utils::request('order', 'ASC');
+
+        // Mapping des colonnes pour éviter l'injection SQL
+        $columnMapping = [
+            'title' => 'title',
+            'date' => 'date_creation', 
+            'views' => 'views',
+            'comments' => 'id' // On triera par ID puis on appliquera le tri des commentaires côté PHP
+        ];
+
+        // Validation du tri
+        $dbSortBy = $columnMapping[$sortBy] ?? 'id';
+        
+        // Récupération des données
         $articleManager = new ArticleManager();
         $commentManager = new CommentManager();
-        $userManager = new UserManager(); // si tu as une table users
+        $userManager = new UserManager();
 
-        $articles = $articleManager->getAllArticles();
+        // Articles avec tri (sauf pour les commentaires qu'on gère côté PHP)
+        if ($sortBy === 'comments') {
+            $articles = $articleManager->getAllArticles();
+        } else {
+            $articles = $articleManager->getAllArticlesSorted($dbSortBy, $sortOrder);
+        }
+        
         $comments = $commentManager->getAllComments();
         $users = $userManager->getAllUsers();
+        
+        // Calcul du nombre de commentaires par article
+        $commentCounts = $commentManager->getCommentCountsByArticle();
+        
+        // Ajout du nombre de commentaires à chaque article
+        foreach ($articles as $article) {
+            $articleId = $article->getId();
+            $commentCount = $commentCounts[$articleId] ?? 0;
+            $article->setCommentCount($commentCount);
+        }
+        
+        // Tri par nombre de commentaires si nécessaire (côté PHP)
+        if ($sortBy === 'comments') {
+            usort($articles, function($a, $b) use ($sortOrder) {
+                $result = $a->getCommentCount() - $b->getCommentCount();
+                return ($sortOrder === 'DESC') ? -$result : $result;
+            });
+        }
 
         // Appel de la vue
         $view = new View("Monitoring Admin");
         $view->render("adminMonitoring", [
             'articles' => $articles,
             'comments' => $comments,
-            'users' => $users
+            'users' => $users,
+            'currentSort' => $sortBy,
+            'currentOrder' => $sortOrder
         ]);
     }
-    public function deleteComment(): void {
+
+    /**
+     * Suppression d'un commentaire.
+     * CORRECTION: Utilisation de CommentManager au lieu d'ArticleManager
+     * @return void
+     */
+    public function deleteComment(): void 
+    {
         $this->checkIfUserIsConnected();
+        
         $commentId = Utils::request('id');
         if ($commentId) {
             $commentManager = new CommentManager();
             $commentManager->deleteComment($commentId);
         }
-        header('Location: index.php?action=showMonitoring');
-        exit;
+        
+        // Redirection vers la page de monitoring
+        Utils::redirect('showMonitoring');
     }
-    
 }

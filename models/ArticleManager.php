@@ -22,6 +22,37 @@ class ArticleManager extends AbstractEntityManager
     }
 
     /**
+     * Récupère tous les articles avec tri.
+     * AJOUT: Méthode pour récupérer les articles avec tri
+     * @param string $sortBy : colonne de tri (title, date_creation, views)
+     * @param string $sortOrder : ordre de tri (ASC ou DESC)
+     * @return array : un tableau d'objets Article triés.
+     */
+    public function getAllArticlesSorted(string $sortBy = 'id', string $sortOrder = 'ASC'): array
+    {
+        // Colonnes autorisées pour éviter l'injection SQL
+        $allowedColumns = ['id', 'title', 'date_creation', 'views'];
+        $allowedOrders = ['ASC', 'DESC'];
+        
+        // Validation des paramètres
+        if (!in_array($sortBy, $allowedColumns)) {
+            $sortBy = 'id';
+        }
+        if (!in_array(strtoupper($sortOrder), $allowedOrders)) {
+            $sortOrder = 'ASC';
+        }
+        
+        $sql = "SELECT * FROM article ORDER BY $sortBy $sortOrder";
+        $result = $this->db->query($sql);
+        $articles = [];
+
+        while ($article = $result->fetch()) {
+            $articles[] = new Article($article);
+        }
+        return $articles;
+    }
+
+    /**
      * Récupère un article par son id.
      * @param int $id : l'id de l'article.
      * @return Article|null : un objet Article ou null si l'article n'existe pas.
@@ -103,9 +134,7 @@ class ArticleManager extends AbstractEntityManager
         $sql = "UPDATE article SET views = views + 1 WHERE id = :id";
         $this->db->query($sql, ['id' => $id]);
     }
-    public function deleteComment(int $id): void {
-        $sql = "DELETE FROM comments WHERE id = :id";
-        $this->db->query($sql, ['id' => $id]);
-    }
     
+    // SUPPRESSION: Méthode deleteComment supprimée car elle n'a pas sa place ici
+    // Cette méthode appartient à CommentManager
 }

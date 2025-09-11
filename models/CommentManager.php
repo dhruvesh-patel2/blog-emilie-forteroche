@@ -23,7 +23,6 @@ class CommentManager extends AbstractEntityManager
         return $comments;
     }
 
-
     /**
      * Récupère tous les commentaires d'un article.
      * @param int $idArticle : l'id de l'article.
@@ -74,14 +73,33 @@ class CommentManager extends AbstractEntityManager
     }
 
     /**
-     * Supprime un commentaire.
-     * @param Comment $comment : l'objet Comment à supprimer.
+     * Supprime un commentaire par son ID.
+     * CORRECTION: Méthode pour supprimer par ID directement
+     * @param int $id : l'id du commentaire à supprimer.
      * @return bool : true si la suppression a réussi, false sinon.
      */
-    public function deleteComment(Comment $comment): bool
+    public function deleteComment(int $id): bool
     {
         $sql = "DELETE FROM comment WHERE id = :id";
-        $result = $this->db->query($sql, ['id' => $comment->getId()]);
+        $result = $this->db->query($sql, ['id' => $id]);
         return $result->rowCount() > 0;
+    }
+
+    /**
+     * Compte le nombre de commentaires par article.
+     * AJOUT: Nouvelle méthode pour obtenir le nombre de commentaires par article
+     * @return array : tableau associatif [id_article => nombre_commentaires]
+     */
+    public function getCommentCountsByArticle(): array
+    {
+        $sql = "SELECT id_article, COUNT(*) as comment_count FROM comment GROUP BY id_article";
+        $result = $this->db->query($sql);
+        $counts = [];
+        
+        while ($row = $result->fetch()) {
+            $counts[$row['id_article']] = (int)$row['comment_count'];
+        }
+        
+        return $counts;
     }
 }

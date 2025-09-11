@@ -12,8 +12,11 @@ class Article extends AbstractEntity
     private ?DateTime $dateCreation = null;
     private ?DateTime $dateUpdate = null;
 
-    // Nouveau champ pour stocker le nombre de vues
+    // Champ pour stocker le nombre de vues
     private int $views = 0;
+    
+    // AJOUT: Champ pour stocker le nombre de commentaires (calculé, pas en BDD)
+    private int $commentCount = 0;
 
     // Setter pour views
     public function setViews(int $views): void
@@ -25,6 +28,18 @@ class Article extends AbstractEntity
     public function getViews(): int
     {
         return $this->views;
+    }
+
+    // AJOUT: Setter pour commentCount
+    public function setCommentCount(int $commentCount): void
+    {
+        $this->commentCount = $commentCount;
+    }
+
+    // AJOUT: Getter pour commentCount
+    public function getCommentCount(): int
+    {
+        return $this->commentCount;
     }
 
     /**
@@ -71,7 +86,6 @@ class Article extends AbstractEntity
     {
         $this->content = $content;
     }
-
 
     /**
      * Getter pour le contenu.

@@ -37,7 +37,6 @@ try {
             $commentController->addComment();
             break;
 
-
         // Section admin & connexion. 
         case 'admin':
             $adminController = new AdminController();
@@ -77,6 +76,12 @@ try {
         case 'showMonitoring':
             $adminController = new AdminController();
             $adminController->showMonitoring();
+            break;
+
+        //  supprimer un commentaire
+        case 'deleteComment':
+            $adminController = new AdminController();
+            $adminController->deleteComment();
             break;
 
         default:
