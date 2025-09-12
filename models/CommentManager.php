@@ -74,7 +74,6 @@ class CommentManager extends AbstractEntityManager
 
     /**
      * Supprime un commentaire par son ID.
-     * CORRECTION: Méthode pour supprimer par ID directement
      * @param int $id : l'id du commentaire à supprimer.
      * @return bool : true si la suppression a réussi, false sinon.
      */

@@ -15,7 +15,7 @@ class Article extends AbstractEntity
     // Champ pour stocker le nombre de vues
     private int $views = 0;
     
-    // AJOUT: Champ pour stocker le nombre de commentaires (calculé, pas en BDD)
+    // AJOUT: Champ pour stocker le nombre de commentaires )
     private int $commentCount = 0;
 
     // Setter pour views
@@ -88,7 +88,6 @@ class Article extends AbstractEntity
     }
 
     /**
-     * Getter pour le contenu.
      * Retourne les $length premiers caractères du contenu.
      * @param int $length : le nombre de caractères à retourner.
      * Si $length n'est pas défini (ou vaut -1), on retourne tout le contenu.

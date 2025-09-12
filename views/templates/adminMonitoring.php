@@ -2,7 +2,7 @@
 
 <!-- Styles spécifiques au monitoring adaptés au CSS global -->
 <style>
-    /* CORRECTION: CSS responsive pour 1366px-1920px */
+    /*  CSS responsive pour 1366px-1920px */
     @media screen and (min-width: 1366px) and (max-width: 1920px) {
         .monitoring-container {
             width: 100%;
@@ -61,7 +61,7 @@
         position: relative;
     }
     
-    /* CORRECTION: Lignes alternées déjà présentes dans le CSS, on les renforce */
+    /*  Lignes alternées déjà présentes dans le CSS, on les renforce */
     table.adminArticle tbody tr:nth-child(odd) {
         background-color: rgba(255,255,255,0.1);
     }
@@ -116,14 +116,14 @@
 </style>
 
 <div class="monitoring-container">
-    <!-- CORRECTION: Section Articles avec tri sur les 4 colonnes demandées -->
+    <!-- : Section Articles avec tri sur les 4 colonnes demandées -->
     <section>
         <h2>Articles</h2>
         <table class="adminArticle">
             <thead>
                 <tr>
                     <th>ID</th>
-                    <!-- CORRECTION: Colonne Titre avec tri -->
+                    <!-- : Colonne Titre avec tri -->
                     <th>
                         <a href="index.php?action=showMonitoring&sort=title&order=<?= ($currentSort === 'title' && $currentOrder === 'ASC') ? 'DESC' : 'ASC' ?>" 
                            class="sort-link <?= $currentSort === 'title' ? 'active' : '' ?>">
@@ -134,7 +134,7 @@
                         </a>
                     </th>
                     <th>Contenu</th>
-                    <!-- CORRECTION: Colonne Vues avec tri -->
+                    <!-- : Colonne Vues avec tri -->
                     <th>
                         <a href="index.php?action=showMonitoring&sort=views&order=<?= ($currentSort === 'views' && $currentOrder === 'ASC') ? 'DESC' : 'ASC' ?>" 
                            class="sort-link <?= $currentSort === 'views' ? 'active' : '' ?>">
@@ -144,7 +144,7 @@
                             <?php endif; ?>
                         </a>
                     </th>
-                    <!-- CORRECTION: Colonne Date de publication avec tri -->
+                    <!-- : Colonne Date de publication avec tri -->
                     <th>
                         <a href="index.php?action=showMonitoring&sort=date&order=<?= ($currentSort === 'date' && $currentOrder === 'ASC') ? 'DESC' : 'ASC' ?>" 
                            class="sort-link <?= $currentSort === 'date' ? 'active' : '' ?>">
@@ -154,7 +154,7 @@
                             <?php endif; ?>
                         </a>
                     </th>
-                    <!-- CORRECTION: Colonne Nombre de commentaires avec tri -->
+                    <!-- : Colonne Nombre de commentaires avec tri -->
                     <th>
                         <a href="index.php?action=showMonitoring&sort=comments&order=<?= ($currentSort === 'comments' && $currentOrder === 'ASC') ? 'DESC' : 'ASC' ?>" 
                            class="sort-link <?= $currentSort === 'comments' ? 'active' : '' ?>">
@@ -175,7 +175,7 @@
                     <td class="content-cell"><?= htmlspecialchars($article->getContent(200)) ?></td>
                     <td><?= $article->getViews() ?></td>
                     <td><?= $article->getDateCreation()->format('d/m/Y') ?></td>
-                    <!-- CORRECTION: Affichage du nombre de commentaires -->
+                    <!-- : Affichage du nombre de commentaires -->
                     <td><?= $article->getCommentCount() ?></td>
                     <td><?= $article->getDateUpdate() ? $article->getDateUpdate()->format('d/m/Y') : '-' ?></td>
                 </tr>
@@ -206,7 +206,7 @@
                     <td class="content-cell"><?= htmlspecialchars($comment->getContent()) ?></td>
                     <td><?= $comment->getDateCreation()->format('d/m/Y') ?></td>
                     <td>
-                        <!-- CORRECTION: Suppression commentaire fonctionnelle -->
+                        <!-- Suppression commentaire  -->
                         <a class="submit" href="index.php?action=deleteComment&id=<?= $comment->getId() ?>" 
                            onclick="return confirm('Voulez-vous vraiment supprimer ce commentaire ?')">
                             Supprimer
